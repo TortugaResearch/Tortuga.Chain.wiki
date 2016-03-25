@@ -43,3 +43,31 @@ We are still identifying the minimum necessary features to classify something as
 * Procedure: Execute a stored procedure
 * Bulk Insert: For quickly loading a lot of data [Milestone 1.1]
 * Function: Query from table-valued functions [Milestone 1.2]
+
+## Internals
+
+### Command Execution
+
+The database contains an Execute and ExecuteCore method for processing execution tokens. Within these methods the connection is opened and the DBCommand is created. Materializers provide a call-back through which the command is executed and the results are processed.
+
+Commands are executed by the materializer callback because neither the execution token nor the data source know whether you need `ExecuteNonQuery`, `ExecuteScalar`, or `ExecuteReader`. This also gives the materializer the option to set execution mode flags such as `Sequential`.
+
+### Metadata
+
+The data source contains metadata about database such as a list of tables and views. While available to the application, this information is primary used by the command builders to generate SQL.
+
+In order to achieve reasonable performance, the data source caches the metadata. This means that the data source can become out of sync with the database if the schema changes while the application is running. Currently there is no way to "reset" the cache, so if that happens you'll need to create a new instance of the data source.
+
+### Extension Data
+
+Some Chain extensions such as compiled materializers need to cache data source specific information. For these, there is the `DataSource.GetExtensionData` method. Each extension should only store one object here. Any additional information should hang off that object rather than creating multiple keys.
+
+### Data Caching
+
+Data caching is performed through the data source object. Originally the intention was to use the `System.Runtime.Caching` framework, which would have allowed developers to plug in any caching framework they want. However, it turns out that framework has some design flaws and we're going to need to create our own caching interface and matching adapters.
+
+In the meantime, we'll be using .NET's MemoryCache but are not exposing it. That way there won't be a breaking change once we settle on a caching interface.
+
+### Universal Windows Platform Limitations
+
+UWP does not support the `System.Runtime.Caching` framework, which in turn means that Chain for UWP doesn't support it either. Again, this will change once we develop our own caching interface and start writing adapters for the more popular caching libraries and servers.
