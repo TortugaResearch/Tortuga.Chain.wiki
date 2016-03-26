@@ -1,4 +1,4 @@
-These are unofficial results of running Frans Bouma's RawDataAccessBencher against Chain. https://github.com/FransBouma/RawDataAccessBencher
+These are unofficial results of running Frans Bouma's RawDataAccessBencher against Chain's normal and compiled materializers. https://github.com/FransBouma/RawDataAccessBencher
 
 	Results per framework. Values are given as: 'mean (standard deviation)'
 	==============================================================================
