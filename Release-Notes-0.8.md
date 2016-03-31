@@ -8,7 +8,7 @@ Most ORMs for .NET are database neutral. This means that they either require man
 
 Chain is different in that it embraces the capabilities of the database. For example, if your database supports OUTPUT clauses or a real UPSERT, we’ll use them. If it doesn’t, we’ll generate the necessary SQL to simulate it. 
 
-The secret to making this work is simple. Instead of assuming your classes are an exact match for the database schema, Chain asks. It reaches out to the database, grans the schema, and uses it to generate the right SQL every time.
+The secret to making this work is simple. Instead of assuming your classes are an exact match for the database schema, Chain asks. It reaches out to the database, grabs the schema, and uses it to generate the right SQL every time.
 
 ## Fluent API
 
