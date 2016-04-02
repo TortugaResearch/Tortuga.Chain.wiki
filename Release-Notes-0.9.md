@@ -13,6 +13,16 @@ You can create a generic data source using either a `DbProviderFactory` or gener
 
 We recommend using the DbProviderFactory as it prevents you from accidentally creating mismatched pair such as a SqlCommand with a SQLiteConnection.
 
+## Framework Support
+
+In version 0.8 we were only targeting .NET 4.6.1. After reviewing the feature set that we're using, we found that we can safely offer support for earlier frameworks. In version 0.9 we offer three platforms in the Nuget package.
+
+* .NET 4.5 (net45)
+* .NET 4.6 (net46)
+* Windows Universal Apps 10 (uap10)
+
+SQL Server and compiled materializers are not available on uap10. SQLite will be once Microsoft's provider is fixed.
+
 ### Capabilities 
 
 The generic data source is severely limited. It only exposes the raw SQL command builder. 
