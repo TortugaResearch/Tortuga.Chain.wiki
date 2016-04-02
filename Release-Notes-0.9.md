@@ -1,4 +1,4 @@
-# New Features
+# Tortuga Chain Beta 2 (version 0.9)
 
 We've added a couple of features for scenarios that are not well covered by our normal patterns.
 
