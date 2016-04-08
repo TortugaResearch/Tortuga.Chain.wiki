@@ -2,6 +2,12 @@
 
 Data sources are now effectively immutable. Any changes to the settings can be performed with the `.WithSettings` method, which returns a new data source.
 
+## Appenders
+
+Appenders can now affect the Command Builder just prior to the generation of an execution token.
+
+This means that we can also implement the `.StrictMode(bool)` appender to override the data source's strict mode setting.
+
 ## Change Tracking
 
 ### IChangeTracking
