@@ -15,6 +15,8 @@ In Chain the connections are managed for you, so instead of writing this:
 
 
 ```csharp
+//Dapper
+
 IEnumerable<Dog> dog;
 var guid = Guid.NewGuid();
 using (var connection = new SqlConnection(s_ConnectionString))
@@ -31,6 +33,8 @@ Assert.AreEqual(guid, dog.First().Id);
 You just write this:
 
 ```csharp
+//Chain
+
 var guid = Guid.NewGuid();
 var dog = s_DataSource.Sql("select Age = @Age, Id = @Id", new { Age = (int?)null, Id = guid }).ToCollection<Dog>().Execute(); ;
 
