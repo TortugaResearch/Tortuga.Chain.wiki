@@ -419,7 +419,7 @@ Limitations and caveats
 ---------------------
 Chain defaults to reflection based materializers. If you need more performance, you can use compiled materializers. But do note that compiled materializers caches information about every query it runs. So if you are generating SQL strings on the fly without using parameters, stop. There's no real reason to do that and you'll not only exhaust your application's memory, but also screw up the execution plan cache on your database.
 
-Chain's simplicity means that some features that ORMs ship with are stripped out. , there is no identity map, there are no helpers for update / select and so on.
+Chain's simplicity means that some features that ORMs ship with are stripped out. Specifically, it can't materialize complex object graphs.
 
 Chain manages your connection's lifecycle, but it needs a little help from you. Create one DataSource per connection and share it freely accross your data access layer. 
 
