@@ -235,7 +235,7 @@ using (var trans = s_DataSource.BeginTransaction())
 
 ```
 
-Chain is smart enough to know which properties on `employeeModel` applies to thw Employee table and which applies to the EmployeeDetail table. 
+Chain is smart enough to know which properties on `employeeModel` applies to the 'Employee table and which applies to the EmployeeDetail table. 
 
 How you ask? 
 
