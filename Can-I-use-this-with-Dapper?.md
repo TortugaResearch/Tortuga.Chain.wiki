@@ -2,7 +2,7 @@
 
 If you are currently using Dapper or another connection-oriented ORM, you can mix Dapper and Chain operations together. Here is a quick example:
 
-```csscript
+```csharp
     using (var connection = new SqlConnection(s_ConnectionString))
     {
         var originalDog = new Dog() { Age = 2, Name = "Fido", Weight = 2.5f };
