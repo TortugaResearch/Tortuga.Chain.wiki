@@ -28,7 +28,7 @@ You can also use `transaction.AsDataSource()`, which essentially works the same 
 Technically yes, but it’s a bit harder that we'd like. Assuming that you have a database context, you can write:
 
 ```csharp
-    ((SqlConnection)context.Database.Connection).ToDataSource()…
+((SqlConnection)context.Database.Connection).ToDataSource()…
 ```
 
 This assumes that your EF DBContext is currently attached to a SQL Server database. If you are attached to SQLite or another provider at the moment, the cast will fail. But rest assured that we are looking at better ways to handle this. 
