@@ -22,9 +22,15 @@ Object/Collection materializers honor the Decompose attribute. This allows prope
 
 If the desried object implementes `IChangeTracking`, then `AcceptChanges()` will be called automatically.
 
+## Non-default Constructors
+
+If you use the `InferConstructor` option or explicit provide a constuctor signature, the behavior changes. Instead of setting properties, the indicated constructor will be called.
+
 ## SQL Generation
 
 As per above, mapped properties on the object (and child properties on a decomposed property) will be requested.
+
+In a non-default constructor is chosen, then SQL will only be generated for the columns that match parameter names in the constructor.
 
 ## Limitations
 
@@ -34,8 +40,7 @@ Object/Collection materializers can only populate public properties. It cannot s
 
 ## Internals
 
-Object/Collection materializers use CS Script to generated 
+Object/Collection materializers use reflection to instantiate and populate the object.
 
 ## Roadmap
 
-Eventually we would like to support non-default constructors so that we can populate immutable objects.
