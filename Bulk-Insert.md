@@ -6,8 +6,18 @@
 
 Bulk inserts are the fastest way to populate a database. However, they have several limitions including being unable to return the newly created primary keys. Audit rules are not in effect when using a bulk insert.
 
-To enable streaming on SQL Server databases, use the `.WithStreaming()` option.
 
+## Streaming (SQL Server)
+
+To enable streaming to SQL Server database, use the `.WithStreaming()` option. 
+
+Streaming can be used in conjucntion with the `IEnumerable< TObject >` option, batch insert supports streaming objects into the database from a lazily initialized source.
+
+When using this option, records are still batched according to the batch size option.
+
+## Limitations
+
+Audit rules are not in effect. If you to override values such as CreatedDate/CreatedBy, use `InsertBatch` instead.
 
 ## Examples
 
@@ -21,16 +31,3 @@ var count = DataSource.InsertBulk(EmployeeTableName, employeeList).Execute();
 ```csharp
 var count = DataSource.InsertBulk.WithStreaming(EmployeeTableName, employeeSource).Execute();
 ```
-
-
-## Streaming (SQL Server)
-
-
-Streaming can be used in conjucntion with the `IEnumerable< TObject >` option, batch insert supports streaming objects into the database from a lazily initialized source.
-
-When using this option, records are still batched according to the batch size option.
-
-## Limitations
-
-Audit rules are not in effect. If you to override values such as CreatedDate/CreatedBy, use `InsertBatch` instead.
-
