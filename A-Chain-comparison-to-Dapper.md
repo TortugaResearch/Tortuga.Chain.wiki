@@ -243,13 +243,14 @@ Well Chain just asks. When you touch a table, Chain will download the table's sc
 
 List Support
 ------------
-Chain allow you to pass in IEnumerable<T> and will automatically parameterize your query, but only for GetByKey operations (sorry).
+Chain allow you to pass in IEnumerable<T> and will automatically parameterize your query, ~~but only for GetByKey operations (sorry)~~.
 
 ```csharp
 //List support is only available for primary keys.
 var posts = s_DataSource.GetByKey("dbo.Posts", 1, 2, 3).ToCollection<Post>().Execute();
 
 ```
+EDIT: `DeleteByKey` and `UpdateByKey` are now supported.
 
 Buffered vs Unbuffered readers
 ---------------------
