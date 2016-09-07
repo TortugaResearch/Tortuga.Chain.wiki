@@ -22,7 +22,7 @@ Sorting is often required when using Offset/Fetch. It is not allowed when using 
 
 ## Filters
 
-Filters can be added (or replaced) using the `.WithFilter(...)` method. This uses the same filters (WHERE clause or filter object) that are availble when calling `.From(...)`.
+Filters can be added (or replaced) using the `.WithFilter(...)` method. This uses the same filters (WHERE clause or filter object) that are available when calling `.From(...)`.
 
 ## Limitations
 
@@ -33,6 +33,8 @@ When using a filter string with filter parameter object, and one of the filtered
 ## SQL Generation
 
 If no columns are desired by the materializer, 'SELECT 1' is returned instead.
+
+If soft deletes are enable for this table, the WHERE clause will filter out deleted rows.
 
 ## Internals
 
