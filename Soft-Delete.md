@@ -1,0 +1,1 @@
+See https://github.com/docevaad/Chain/wiki/Audit-Rules for instructions on setting up soft delete support.
