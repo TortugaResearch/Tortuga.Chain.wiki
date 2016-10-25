@@ -21,7 +21,7 @@ There may be times when you need to attach a data source to an existing connecti
 To do this, simply call `CreateOpenDataSource` on a normal data source and pass in the connection object. Optionally, you can also include a transaction object.
 
 ```csharp
-var ds = dataSource.CreateOpenDataSource( activeConnection, activeTransaction);
+var openDataSource = dataSource.CreateOpenDataSource( activeConnection, activeTransaction);
 ```
 
 An open data source does not "own" the connection or transaction associated with it. This means that the open data source cannot close the connection or commit the transaction itself. 
