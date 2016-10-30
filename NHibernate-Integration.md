@@ -11,6 +11,12 @@ Once you have done that, you may invoke Chain methods from the ISession as shown
     ISesion session = [...]
     session.Chain().From(...)
 
+If your `ISession` is currently participating in a transaction, any operations that Chain performs will also particpate in the transaction.
+
+You may wish to call `ISession.Flush()` before invoking Chain commands if the order of operations is important. Chain will not implicitly call `Flush` for you.
+
+You can improve memory usage slighly by caching the results of `ISession.Chain` for the lifetime of the ISession object. The difference should be minimal, as most of the internal state such as the metadata cache is shared with the root data source that you registered with the `ISessionFactory`. 
+
 ## ChainForNHibernate Class
 
 ```csharp
