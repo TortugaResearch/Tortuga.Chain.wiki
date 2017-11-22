@@ -153,7 +153,11 @@ s_DataSource.Insert("dbo.MyTable", new { colA = 2, colB = 2 }).Execute();
 s_DataSource.Insert("dbo.MyTable", new { colA = 3, colB = 3 }).Execute();
 ```
 
-But rest assured that we do have plans for supporting bulk inserts.
+But we do support bulk inserts.
+
+```csharp
+s_DataSource.InsertBulk("dbo.MyTable", myCollection).Execute();
+```
 
 Performance
 -----------
@@ -426,7 +430,7 @@ Chain manages your connection's lifecycle, but it needs a little help from you. 
 
 Will Chain work with my DB provider?
 ---------------------
-Yes, but it works better if are using SQL Server or SQLite. (PostgreSQL and MySQL coming soon.)
+Yes, but it works better if are using SQL Server, SQLite, PostgreSQL, or Access. (Oracle and MySQL coming soon.)
     
 While Chain does have a generic data source that works with any .NET ADO provider, most of the functionality we showed today is dependent on having a deep knowledge of the database. In many cases we're going to generate different SQL for SQL Server or SQLite to take advantage of their unique capabilites.
 
